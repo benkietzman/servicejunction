@@ -10,14 +10,15 @@
 # {{{ prep work
 MAKE_UNAME=`uname -s`
 prefix=/usr/local
-all: bin/acorn bin/acronym bin/addrInfo bin/aes bin/bls bin/curl bin/format bin/google bin/jira bin/jwt bin/listServices bin/logger bin/mssql bin/mysql bin/oracle bin/password bin/pdf bin/ping bin/portConcentrator bin/samba bin/transmission bin/warden bin/zoneMinder
-install: bin/acorn bin/acronym bin/addrInfo bin/aes bin/bls central.php bin/curl email.php bin/format functions.php bin/google ircBot.php bin/jira bin/jwt bin/listServices bin/logger bin/mssql bin/mysql bin/oracle bin/password bin/pdf bin/ping bin/portConcentrator bin/samba soap.php tcpdf.php bin/teradata bin/transmission bin/warden weather.php bin/zoneMinder
+all: bin/acorn bin/acronym bin/addrInfo bin/aes bin/bls bin/connect bin/curl bin/format bin/google bin/jira bin/jwt bin/listServices bin/logger bin/mssql bin/mysql bin/oracle bin/password bin/pdf bin/ping bin/portConcentrator bin/samba bin/transmission bin/warden bin/zoneMinder
+install: bin/acorn bin/acronym bin/addrInfo bin/aes bin/bls central.php bin/connect bin/curl email.php bin/format functions.php bin/google ircBot.php bin/jira bin/jwt bin/listServices bin/logger bin/mssql bin/mysql bin/oracle bin/password bin/pdf bin/ping bin/portConcentrator bin/samba soap.php tcpdf.php bin/teradata bin/transmission bin/warden weather.php bin/zoneMinder
 	install --mode=775 bin/acorn $(prefix)/servicejunction/service/
 	install --mode=775 bin/acronym $(prefix)/servicejunction/service/
 	install --mode=775 bin/addrInfo $(prefix)/servicejunction/service/
 	install --mode=775 bin/aes $(prefix)/servicejunction/service/
 	install --mode=775 bin/bls $(prefix)/servicejunction/service/
 	install --mode=664 central.php $(prefix)/servicejunction/service/
+	install --mode=775 bin/connect $(prefix)/servicejunction/service/
 	install --mode=775 bin/curl $(prefix)/servicejunction/service/
 	install --mode=664 email.php $(prefix)/servicejunction/service/
 	install --mode=775 bin/format $(prefix)/servicejunction/service/
@@ -89,6 +90,14 @@ obj/bls.o: bls.cpp obj ../../common/Makefile
 # {{{ central
 central: central.php functions.php
 	install --mode=664 central.php $(prefix)/servicejunction/service/
+# }}}
+# {{{ connect
+connect: bin/connect
+	install --mode=775 bin/connect $(prefix)/servicejunction/service/
+bin/connect: ../../common/libcommon.a obj/functions.o obj/connect.o bin
+	g++ -o bin/connect obj/connect.o obj/functions.o -L/data/extras/lib -L../../common -lcommon -lb64 -lcrypto -lcurl -lexpat -lmjson -lpthread -lssl -lz
+obj/connect.o: connect.cpp obj ../../common/Makefile
+	g++ -g -Wall -c connect.cpp -o obj/connect.o -I/usr/local/ssl/include -I/data/extras/include -I../../common;
 # }}}
 # {{{ curl
 curl: bin/curl
