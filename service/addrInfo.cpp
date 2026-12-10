@@ -14,6 +14,8 @@
 * Obtains IPv4 and IPv6 address information.
 */
 #include <arpa/inet.h>
+#include <cerrno>
+#include <cstring>
 #include <iostream>
 #include <list>
 #include <map>
@@ -76,7 +78,9 @@ int main(int argc, char *argv[])
       }
       else
       {
-        strError = "Unable to retrieve address information.";
+        stringstream ssError;
+        ssError << "getaddrinfo(" << errno << ") " << strerror(errno);  
+        strError = ssError.str();
       }
     }
     else
