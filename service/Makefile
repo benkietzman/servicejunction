@@ -115,7 +115,7 @@ email: email.php functions.php
 format: bin/format
 	install --mode=775 bin/format $(prefix)/servicejunction/service/
 bin/format: ../../common/libcommon.a obj/functions.o obj/format.o bin
-	g++ -o bin/format obj/format.o obj/functions.o -L/data/extras/lib -L../../common -lcommon -lb64 -lcrypto -lcurl -lexpat -lmjson -lpthread -lssl -lz
+	g++ -o bin/format obj/format.o obj/functions.o -L/data/extras/lib -L../../common -lcommon -lb64 -lcrypto -lcurl -lexpat -lpthread -lssl -lz
 obj/format.o: format.cpp obj ../../common/Makefile
 	g++ -g -Wall -c format.cpp -o obj/format.o -I/usr/local/ssl/include -I/data/extras/include -I../../common;
 # }}}
